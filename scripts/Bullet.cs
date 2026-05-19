@@ -7,9 +7,21 @@ public partial class Bullet : Area2D
 
 	public int Damage { get; set; }
 
+	public float Direction { get; set; }
+
+	public Color BulletColor { get; set; } = Colors.White;
+
+	private ColorRect _colorRect;
+
+	public override void _Ready()
+	{
+		_colorRect = GetNode<ColorRect>("ColorRect");
+		_colorRect.Color = BulletColor;
+	}
+
 	public override void _PhysicsProcess(double delta)
 	{
-		Position += -Transform.Y * Speed * (float)delta;
+		Position += (Direction * Transform.Y) * Speed * (float)delta;
 	}
 
 	private void OnBodyEntered(Node2D body)
