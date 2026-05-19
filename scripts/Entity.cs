@@ -9,7 +9,7 @@ public interface IEntity
     public int Health { get; set; }
 
     [Export]
-    public float AttackSpeed { get; set; }
+    public float FireRate { get; set; }
 
     [Export]
     public int Speed { get; set; }

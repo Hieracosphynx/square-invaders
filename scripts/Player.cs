@@ -5,22 +5,13 @@ public partial class Player : Area2D, IEntity
     [Export]
     public PackedScene BulletScene { get; set; }
     [Export]
-    public float AttackSpeed
-    {
-        get => _attackSpeed;
-        set
-        {
-            _attackSpeed = value;
-            if (_fireTimer != null)
-                _fireTimer.WaitTime = 1f / _attackSpeed;
-        }
-    }
-    [Export]
     public int Damage { get; set; } = 10;
     [Export]
     public int Health { get; set; } = 100;
     [Export]
     public int Speed { get; set; } = 400;
+    [Export]
+    public float FireRate { get; set; } = 2f;
 
     private ColorRect _playerShape;
     private Vector2 _screenSize;
@@ -49,7 +40,7 @@ public partial class Player : Area2D, IEntity
     private void InitializeFireTimer()
     {
         _fireTimer = GetNode<Timer>("FireTimer");
-        _fireTimer.WaitTime = 1f / AttackSpeed;
+        _fireTimer.WaitTime = FireRate;
         _fireTimer.Timeout += () => _canShoot = true;
     }
 
@@ -99,8 +90,10 @@ public partial class Player : Area2D, IEntity
     private void Shoot()
     {
         var bullet = BulletScene.Instantiate<Bullet>();
-        var temporaryMuzzlePosition = new Vector2(x: Position.X, y: Position.Y - 50);
-        bullet.GlobalPosition = temporaryMuzzlePosition;
+        var muzzlePosition = new Vector2(x: Position.X, y: Position.Y - 50);
+        bullet.BulletColor = Colors.Aqua;
+        bullet.Direction = -1f;
+        bullet.GlobalPosition = muzzlePosition;
 
         bullet.SetCollisionLayerValue(3, true);
         bullet.SetCollisionMaskValue(2, true);
